@@ -94,10 +94,8 @@ alias tg terragrunt
 
 debug "setting up homebrew"
 
-if command -q brew
-    if set -l rustup_prefix (brew --prefix --installed rustup)
-        fish_add_path "$rustup_prefix/bin"
-    end
+if set -q HOMEBREW_PREFIX; and test -x "$HOMEBREW_PREFIX/opt/rustup/bin/rustup"
+    fish_add_path "$HOMEBREW_PREFIX/opt/rustup/bin"
 end
 
 debug "setting env vars"
@@ -177,7 +175,7 @@ if test $(which mise)
     mise activate fish | source
 end
 
-if test $(which fnox)
+if command -q fnox; and fnox --version >/dev/null 2>&1
     fnox completion fish | source
     fnox activate fish | source
 end
