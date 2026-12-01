@@ -89,12 +89,19 @@ run = [
   '''chmod 600 \
     "$HOME/.codex/config.toml" \
     "$HOME/.msgvault/config.toml"''',
-  '''ln -sfn "$HOME/.config/fnox/config.toml" "$HOME/.config/fnox/fnox.toml"
-  fnox sync \
-    --config "$HOME/.config/fnox/fnox.toml" \
+  '''set -eu
+  umask 077
+  cache_dir=$(mktemp -d "$HOME/.config/fnox/.sync.XXXXXX")
+  trap 'rm -f "$cache_dir/config.toml"; rmdir "$cache_dir"' EXIT
+  # Start from base.toml so removed secrets cannot return from the old config.
+  cp "$HOME/.config/fnox/base.toml" "$cache_dir/config.toml"
+  FNOX_CONFIG_DIR="$cache_dir" fnox sync \
+    --config "$cache_dir/config.toml" \
     --provider age \
-    --local-file \
-    --force''',
+    --if-missing error \
+    --force
+  mv "$cache_dir/config.toml" "$HOME/.config/fnox/config.toml"
+  ln -sfn "$HOME/.config/fnox/config.toml" "$HOME/.config/fnox/fnox.toml"''',
   '''if [ "${MISE_ENV:-home}" = "home" ] && [ -z "$(fish -c 'fisher list')" ]; then
     fish -c 'fisher update'
   fi''',
@@ -121,7 +128,7 @@ run = [
 "~/.local" = { source = "~/dev/dotfiles/home/.local", mode = "symlink-each" }
 "~/.omp/agent/config.yml" = "~/dev/dotfiles/home/.omp/agent/config.yml"
 "~/.omp/agent/models.yml" = "~/dev/dotfiles/home/.omp/agent/models.yml"
-"~/.config/fnox/config.toml" = { source = "~/dev/dotfiles/templates/.config/fnox/config.toml", mode = "template" }
+"~/.config/fnox/base.toml" = { source = "~/dev/dotfiles/templates/.config/fnox/base.toml", mode = "template" }
 "~/.config/opencode/opencode.jsonc" = { source = "~/dev/dotfiles/templates/.config/opencode/opencode.jsonc", mode = "template" }
 "~/.config/pi/bake/environment-config.ts" = { source = "~/dev/dotfiles/templates/.config/pi/bake/environment-config.ts", mode = "template" }
 "~/.local/bin/pi-session" = { source = "~/dev/dotfiles/templates/.local/bin/pi-session", mode = "template" }

@@ -56,6 +56,12 @@ set -g theme_display_user yes
 set -g theme_hide_hostname no
 set -g theme_hostname always
 
+# Use white text in Rex instead of the terminal default.
+if test "$TERM_PROGRAM" = rex
+    set -g fish_color_normal ffffff
+    set -g fish_color_command ffffff
+end
+
 set -g fish_escape_delay_ms 1000
 set -g fish_sequence_key_delay_ms 1000
 
@@ -173,3 +179,7 @@ end
 debug done
 alias privy-kubectl="/Users/adaminglehart/dev/terraform/scripts/privy-kubectl"
 alias k="/Users/adaminglehart/dev/terraform/scripts/privy-kubectl"
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/Users/adaminglehart/.local/bin" $PATH

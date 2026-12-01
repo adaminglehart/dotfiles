@@ -202,6 +202,29 @@
   ],
   "model": "anthropic/claude-opus-4.6",
   "provider": {
+    "opencode-homelab": {
+      "name": "Homelab LiteLLM",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "https://litellm.inglehart.io/v1",
+        "apiKey": "{env:LITELLM_PI_API_KEY}"
+      },
+      "models": {
+        "deepseek-v4.1-flash": {
+          "id": "opencode-go/deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash (OpenCode Go)",
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 1000000, "output": 384000 },
+          "variants": {
+            "low": { "reasoningEffort": "low" },
+            "high": { "reasoningEffort": "high" },
+            "max": { "reasoningEffort": "max" }
+          }
+        }
+      }
+    },
     "ollama": {
       "npm": "@ai-sdk/openai-compatible",
       "options": {

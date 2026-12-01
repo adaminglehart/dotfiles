@@ -97,6 +97,15 @@ These rules have higher priority than agent prompt guidance. A repository
   protocol-safe character set, and verify the value as the service consumes it.
   Never print secret-derived values during verification.
 
+## Design preferences
+
+- Use Berkeley Mono for all code text.
+- Use [Geist](https://github.com/vercel/geist-font), for general text.
+- Prefer minimal designs with rich use of color.
+- Generally provide both light and dark modes.
+- Prefer compact layouts with high information density.
+- Use animations to make interactions clean and polished.
+
 ## Incident investigation
 
 - Confirm the date, time zone, environment, region, and deployment before you

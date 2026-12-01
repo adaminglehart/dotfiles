@@ -15,7 +15,7 @@ if test (which fnox) && test -z "$FNOX_AGE_KEY"
 end
 
 # Load secrets from fnox global config
-# After first setup, run: fnox sync --provider age --global --force
+# Bootstrap refreshes the age-encrypted values from base.toml.
 if test (which fnox) && test -n "$FNOX_AGE_KEY"
-  fnox export --config ~/.config/fnox/fnox.toml --format env | source
+  fnox export --config ~/.config/fnox/fnox.toml --format shell | source
 end

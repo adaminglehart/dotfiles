@@ -12,3 +12,7 @@
 ### END STRIPE
 # mise shims - ensures tools are available in non-interactive bash subshells (e.g. just)
 export PATH="$HOME/.local/share/mise/shims:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/adaminglehart/.local/bin:$PATH"

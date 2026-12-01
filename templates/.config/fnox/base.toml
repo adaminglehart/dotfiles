@@ -1,8 +1,4 @@
-# Fnox global config
-# Sync overrides are stored in the machine-local fnox.local.toml file.
-# This keeps the managed base configuration stable after bootstrap.
-import = ["./fnox.local.toml"]
-
+# Shared providers and 1Password references.
 [providers.age]
 type = "age"
 recipients = ["age1q6el4a8vtj0uyzt7447m43mp887z28eqvhmfs3a5nl383wxhpf9szjj9jc"]

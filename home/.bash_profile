@@ -14,3 +14,7 @@ fi
 ### END STRIPE
 # Source .bashrc for consistent PATH setup
 [ -f "$HOME/.bashrc" ] && source "$HOME/.bashrc"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/adaminglehart/.local/bin:$PATH"
