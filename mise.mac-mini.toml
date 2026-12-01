@@ -1,0 +1,32 @@
+min_version = "2026.12.0"
+
+[settings]
+experimental = true
+
+[bootstrap.macos.launchd.daemons."mac-mini-dev-config"]
+program = "/bin/bash"
+args = ["/Users/dev/.local/bin/update-dev-config"]
+user = "dev"
+run_at_load = true
+start_interval = 1800
+environment = { HOME = "/Users/dev", PATH = "/Users/dev/.local/share/mise/shims:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" }
+
+[dotfiles]
+"~/.config/fish" = { source = "home/.config/fish", mode = "symlink-each", exclude = [
+  "fish_plugins",
+  "functions/omp.fish",
+  "functions/pi.fish",
+  "user_conf.d/environment.fish",
+  "user_functions/op_cache_clear.fish",
+  "user_functions/op_cached.fish",
+  "user_functions/pi-personal.fish",
+] }
+"~/.config/fish/fish_plugins" = { source = "home/.config/fish/fish_plugins", mode = "copy" }
+"~/.config/git/ignore" = "home/.config/git/ignore"
+"~/.config/nvim" = { source = "home/.config/nvim", mode = "symlink-each" }
+"~/.config/starship-simple.toml" = "home/.config/starship-simple.toml"
+"~/.config/starship.toml" = "home/.config/starship.toml"
+"~/.config/tmux/tmux.conf" = "home/.config/tmux/tmux.conf"
+"~/.config/mac-mini/mise.toml" = "profiles/mac-mini/pi-config.toml"
+"~/.local/bin/update-dev-config" = "profiles/mac-mini/update-dev-config.sh"
+"~/.zshrc/start-fish" = { block = "if [[ -o interactive && -t 0 && -x /opt/homebrew/bin/fish ]]; then\n    exec /opt/homebrew/bin/fish\nfi" }

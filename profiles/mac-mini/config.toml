@@ -1,0 +1,18 @@
+min_version = "2026.8.5"
+
+[settings]
+experimental = true
+
+# Only the Homebrew owner runs this configuration.
+[bootstrap.packages]
+"brew:atuin" = "latest"
+"brew:bat" = "latest"
+"brew:coreutils" = "latest"
+"brew:eza" = "latest"
+"brew:fd" = "latest"
+"brew:fish" = "latest"
+"brew:fisher" = "latest"
+"brew:fzf" = "latest"
+"brew:gnu-tar" = "latest"
+"brew:starship" = "latest"
+"brew:zoxide" = "latest"

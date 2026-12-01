@@ -1,0 +1,5 @@
+[settings]
+experimental = true
+
+[bootstrap.repos]
+"~/dev/pi-config" = { url = "https://github.com/adaminglehart/pi-config.git", ref = "main" }

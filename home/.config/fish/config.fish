@@ -20,14 +20,13 @@ end
 ### Path
 
 fish_add_path bin
-fish_add_path /Users/adaminglehart/bin
+fish_add_path ~/bin
 fish_add_path ~/.local/bin
 fish_add_path /usr/local/opt/coreutils/libexec/gnubin
 fish_add_path ~/.orbstack/bin
 fish_add_path /usr/local/opt/libpq/bin
 fish_add_path ~/.orbstack/bin
 fish_add_path /usr/local/bin
-fish_add_path $(brew --prefix rustup)/bin
 fish_add_path /usr/local/opt/libpq/bin
 fish_add_path ~/.orbstack/bin
 
@@ -35,12 +34,10 @@ fish_add_path ~/.orbstack/bin
 # fish_add_path node_modules/.bin
 fish_add_path ~/.bun/bin
 
-if test $(which brew)
-    set brewpath $(which brew)
-    eval "$($brewpath shellenv)"
-else
-    set brewpath /opt/homebrew/bin/brew
-    eval "$($brewpath shellenv)"
+if command -q brew
+    brew shellenv fish | source
+else if test -x /opt/homebrew/bin/brew
+    /opt/homebrew/bin/brew shellenv fish | source
 end
 
 debug "configuring fish"
@@ -97,15 +94,24 @@ alias tg terragrunt
 
 debug "setting up homebrew"
 
-fish_add_path $(brew --prefix rustup)/bin
+if command -q brew
+    if set -l rustup_prefix (brew --prefix --installed rustup)
+        fish_add_path "$rustup_prefix/bin"
+    end
+end
 
 debug "setting env vars"
 
 set --export FZF_DEFAULT_OPTS '--cycle --layout=reverse --border --height=90% --preview-window=wrap --marker="*"'
 # set -g FZF_DEFAULT_COMMAND '' # use rg or something
 
-# set -gx EDITOR nvim
-set -gx EDITOR code
+if command -q code
+    set -gx EDITOR code
+else if command -q nvim
+    set -gx EDITOR nvim
+else
+    set -gx EDITOR vi
+end
 
 # Use the macOS default ssh-agent; 1Password keys are handled per-host
 # via IdentityAgent in ~/.ssh/config
@@ -177,9 +183,9 @@ if test $(which fnox)
 end
 
 debug done
-alias privy-kubectl="/Users/adaminglehart/dev/terraform/scripts/privy-kubectl"
-alias k="/Users/adaminglehart/dev/terraform/scripts/privy-kubectl"
+if test -x "$HOME/dev/terraform/scripts/privy-kubectl"
+    alias privy-kubectl "$HOME/dev/terraform/scripts/privy-kubectl"
+    alias k "$HOME/dev/terraform/scripts/privy-kubectl"
+end
 
-
-# Added by Antigravity CLI installer
-set -gx PATH "/Users/adaminglehart/.local/bin" $PATH
+set -gx PATH "$HOME/.local/bin" $PATH

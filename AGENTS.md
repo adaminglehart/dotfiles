@@ -2,7 +2,7 @@ This file provides guidance to coding agents on my personal preferences for work
 
 ## Repository Overview
 
-This is a personal dotfiles repository managed by **mise bootstrap**. Shared configuration is in `mise/config.toml`; `mise/config.home.toml` and `mise/config.work.toml` add environment-specific state.
+This is a personal dotfiles repository managed by **mise bootstrap**. Desktop configuration is in `profiles/desktop/`. The Mac mini pull profile is in `mise.mac-mini.toml`.
 
 ## Common Commands
 
@@ -43,14 +43,15 @@ gt co <branch>            # Checkout branch
 ## Architecture
 
 ### Directory Structure
-- `mise/config.toml` - Shared packages, tools, bootstrap task, and dotfile mappings
-- `mise/config.home.toml` - Home-only packages and tools
-- `mise/config.work.toml` - Work-only packages and dotfiles
+- `profiles/desktop/config.toml` - Shared desktop packages, tools, task, and dotfile mappings
+- `profiles/desktop/config.home.toml` - Home-only packages and tools
+- `profiles/desktop/config.work.toml` - Work-only packages and dotfiles
 - `home/` - Symlinked dotfile sources that mirror paths under `~`
 - `templates/` - Rendered environment-specific dotfiles
 - `private/` - Copy-mode private dotfiles
 - `profiles/work/` - Work-only dotfile sources
-- macOS preferences are declared under `[bootstrap.macos.*]` in `mise/config.toml`.
+- `profiles/mac-mini/` - Mac mini packages and Pi update configuration
+- Desktop macOS preferences are in `profiles/desktop/config.toml`.
 
 ### Key Configurations
 - **Shell**: Fish with extensive aliases (gs=git status, g=git, kub=kubectl, tf=terraform)
@@ -70,9 +71,9 @@ SSH authentication and signing keys are managed via 1Password:
 The `home/` tree mirrors `$HOME` and uses a small set of top-level `symlink-each` entries. Keep templates, private copies, and profile-specific sources in their dedicated top-level directories.
 
 Use `symlink-each` for shared directories, `template` for Tera templates, and `copy` for private files that must not be symlinks. The `bootstrap` task sets private target modes to `0600`.
-Mise manages formulae and casks through `[bootstrap.packages]`. Do not add a Brewfile. Home-only packages belong in `mise/config.home.toml`, and work-only packages belong in `mise/config.work.toml`.
+Mise manages formulae and casks through `[bootstrap.packages]`. Do not add a Brewfile. Use `profiles/desktop/config.home.toml` for home-only packages and `profiles/desktop/config.work.toml` for work-only packages.
 
-Before a change, inspect `mise/config.toml` to find the source mapping. Edit the source in this repository, not the installed file under `~`.
+Before a change, inspect the profile to find the source mapping. Edit the source in this repository, not the installed file under `~`.
 
 Do not apply changes unless the user asks. Verify configuration changes with:
 
