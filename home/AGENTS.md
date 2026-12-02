@@ -43,6 +43,10 @@ These rules have higher priority than agent prompt guidance. A repository
 
 - Never run `git commit`, `git push`, or a Graphite submit command unless I ask
   or the repository `AGENTS.md` gives a commit and push policy.
+- Check the PR author before you change a PR or its branch. Never update a PR
+  owned by another person unless I explicitly ask you to update that person's
+  PR. A general request to update or push a stack is not permission to change
+  other people's PRs in that stack.
 - Follow the branch and pull-request process in the repository `AGENTS.md`. Do
   not assume a process that is not documented.
 - Work in the current checkout unless I ask for an isolated worktree.
@@ -214,7 +218,10 @@ network corrections are in `~/dev/homelab/AGENTS.md`.
 - Stop immediately if fixture creation, a required tool, or `cd` fails. Use
   `git -C "$fixture"` for fixture mutations, clear inherited Git directory
   overrides, and verify that the target is the fixture.
-- Do not rely only on `set -e` inside functions or command substitutions.
+- Do not rely only on `set -e` inside functions, loops, or command
+  substitutions, or in Bash tool commands. Before a step that replaces,
+  overwrites, or deletes a file, stop the command at each failed check with an
+  explicit `|| exit 1`.
 
 ### Git
 
@@ -245,3 +252,7 @@ network corrections are in `~/dev/homelab/AGENTS.md`.
 
 - For a new project, select the latest stable runtime release. Record a
   dependency's minimum version only as compatibility information.
+
+<!-- postman-cli:installation:start -->
+Postman CLI is installed on this device, and can be used for API Engineering work.
+<!-- postman-cli:installation:end -->

@@ -19,7 +19,6 @@ end
 
 ### Path
 
-fish_add_path bin
 fish_add_path ~/bin
 fish_add_path ~/.local/bin
 fish_add_path /usr/local/opt/coreutils/libexec/gnubin
@@ -158,20 +157,15 @@ debug "setting completions"
 
 zoxide init fish --cmd cd | source
 
-if test $(which kubectl)
-    kubectl completion fish | source
-end
-
-if test $(which talosctl)
+if type -q talosctl
     talosctl completion fish | source
 end
 
-if test $(which direnv)
+if type -q direnv
     direnv hook fish | source
 end
 
-if test $(which mise)
-    mise completion fish | source
+if type -q mise
     mise activate fish | source
 end
 

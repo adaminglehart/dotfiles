@@ -36,7 +36,17 @@
   },
   "enabledPlugins": {
     "claude-md-management@claude-plugins-official": true,
-    "frontend-design@claude-plugins-official": true
+    "frontend-design@claude-plugins-official": true,
+    "orbit@stripe-internal-marketplace": true,
+    "agents-with-eyes@stripe-internal-marketplace": true
+  },
+  "extraKnownMarketplaces": {
+    "stripe-kai-marketplace": {
+      "source": {
+        "source": "git",
+        "url": "http://kai-marketplace--northwest.corp.stripe.com.certproxy.localhost:7891/claude.git"
+      }
+    }
   },
   "effortLevel": "medium",
   "modelSettings": {
@@ -45,7 +55,7 @@
     }
   },
   "tui": "fullscreen",
+  "skipDangerousModePermissionPrompt": true,
   "preferredNotifChannel": "terminal_bell",
-  "ENABLE_LSP_TOOL": "1",
-  "skipDangerousModePermissionPrompt": true
+  "ENABLE_LSP_TOOL": "1"
 }
