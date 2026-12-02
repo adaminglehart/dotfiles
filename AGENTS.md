@@ -91,3 +91,9 @@ For a normal file under a mapped directory, add the same home-relative path unde
 **Pi agent configuration lives in a separate repository.**
 
 **Location:** `~/dev/pi-config` (separate repo, all pi agent configuration should be done there)
+
+`home/AGENTS.md` and `home/.agents/skills/` hold rules and skills for all agents,
+including Pi. Link each shared skill from `home/.claude/skills/` for Claude Code.
+The ui.sh skills in `home/.agents/skills/` are listed in `pi.uiShSkills` in
+`~/dev/pi-config/pi.jsonc`. Update them only with `just update-ui-skills` in
+`~/dev/pi-config`; do not hand-edit them.

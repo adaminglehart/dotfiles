@@ -23,6 +23,12 @@ These rules have higher priority than agent prompt guidance. A repository
   reminder is the current task.
 - If I ask to exclude one case from cleanup, change only the cleanup condition.
   Do not change later finalization or state transitions unless I ask.
+- Ask only for decisions that need human judgment. Inspect the code, test the
+  tool, or use a reasonable default when you can.
+- For a read-only investigation, give a short interim answer after about 60
+  seconds or eight tool calls without a result. State the known facts, open
+  points, and next check. Do not send routine progress reports during
+  implementation work.
 
 ## System and source ownership
 
@@ -77,6 +83,13 @@ These rules have higher priority than agent prompt guidance. A repository
 - Check `KUBECONFIG` before you identify or edit the active kubeconfig.
 - When you uninstall a Homebrew cask without permission to remove formulae, set
   `HOMEBREW_NO_AUTOREMOVE=1`.
+- Try an available tool or dependency before you ask whether it is installed.
+- Before parallel calls use the same credential, executable, path, working
+  directory, or service, test that shared requirement with one cheap, bounded
+  call. If it fails, do not run the full set. Do not retry until the requirement
+  changes.
+- Read the `agent-browser` skill before you run `agent-browser`. Close each
+  browser session that you open before your final response.
 
 ## Implementation
 
@@ -84,6 +97,10 @@ These rules have higher priority than agent prompt guidance. A repository
 - Prefer clean, maintainable, simple, and concrete code. Do not add unnecessary
   abstractions, generic types, callback patterns, or option objects. Use a value
   directly when it is already available.
+- Implement the simplest solution for current requirements. Do not add fallback
+  code or compatibility shims for requirements that no longer exist.
+- Remove temporary files, debug output, commented-out code, and hardcoded test
+  values that you create.
 - Install the latest dependency version unless an older version is required.
 - In typed languages, use strong types. Do not use `any` or `unknown`.
 - Do not create general `utils` files. Use focused files with specific names.
@@ -156,6 +173,10 @@ network corrections are in `~/dev/homelab/AGENTS.md`.
 
 - Before you confirm a hypothesis about where behavior lives or how code works,
   verify it against the repository and cite the evidence.
+- Investigate failures from evidence. Test a hypothesis, then fix the root
+  cause. Do not use trial-and-error changes.
+- Verify changes with the real command or input before you report success. Do
+  not say that a test, build, bug fix, or script works without this evidence.
 - When a service has configuration for multiple environments, verify the
   endpoint and target environment before editing.
 - Before you give a command for a live hardware value, verify that it reports
@@ -247,6 +268,10 @@ network corrections are in `~/dev/homelab/AGENTS.md`.
   launch, and launch the same file.
 - Do not delegate a timed monitor with a tool or turn budget that can expire
   before the watch period ends.
+- For a review, give the exact diff or file list and say whether changes are
+  staged. Give a multi-file reviewer at least 15 minutes. Do not retry a timed-out
+  review with a shorter timeout or revive a timed-out read-only reviewer. Review
+  the changes directly or run a smaller, focused review.
 
 ### Runtimes
 
