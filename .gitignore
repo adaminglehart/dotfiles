@@ -14,6 +14,7 @@ home/.claude/downloads
 home/.agents/skills/synced/
 # Keep only explicit Codex shared files in source control.
 home/.codex/*
+!home/.codex/AGENTS.md
 !home/.codex/skills/
 home/.codex/skills/*
 !home/.codex/skills/custom

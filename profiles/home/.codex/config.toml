@@ -2,6 +2,7 @@ model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 notify = ["/Users/adaminglehart/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
 personality = "pragmatic"
+developer_instructions = "Only communicate with me in ASD-STE100 Simplified Technical English, both in our conversations and in any written content you produce."
 
 [projects."/Users/adaminglehart/dev/agent"]
 trust_level = "trusted"
