@@ -125,6 +125,8 @@ run = [
 "~/.claude" = { source = "~/dev/dotfiles/home/.claude", mode = "symlink-each" }
 "~/.codex" = { source = "~/dev/dotfiles/home/.codex", mode = "symlink-each" }
 "~/.config" = { source = "~/dev/dotfiles/home/.config", mode = "symlink-each", exclude = ["pi/bake/node_modules", "pi/bake/bun.lock"] }
+"~/.gemini/config/skills" = { source = "~/.agents/skills", mode = "symlink" }
+"~/.gemini/config/skills.json" = "~/dev/dotfiles/home/.gemini/config/skills.json"
 "~/.local" = { source = "~/dev/dotfiles/home/.local", mode = "symlink-each" }
 "~/.omp/agent/config.yml" = "~/dev/dotfiles/home/.omp/agent/config.yml"
 "~/.omp/agent/models.yml" = "~/dev/dotfiles/home/.omp/agent/models.yml"
