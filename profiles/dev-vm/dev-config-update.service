@@ -1,0 +1,13 @@
+[Unit]
+Description=Update tools and the Pi configuration for adam
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/home/adam/.local/bin/update-dev-config
+
+[Service]
+Type=oneshot
+User=adam
+WorkingDirectory=/home/adam
+Environment=PATH=/home/adam/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/adam/.local/bin/update-dev-config
+TimeoutStartSec=30min

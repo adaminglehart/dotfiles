@@ -1,0 +1,109 @@
+# Linux development VM. Applied by `mise bootstrap pull` as root for adam.
+min_version = "2026.12.0"
+
+[settings]
+experimental = true
+
+[bootstrap.apt.sources.docker]
+uris = "https://download.docker.com/linux/debian"
+components = "stable"
+key = "https://download.docker.com/linux/debian/gpg"
+fingerprint = "9DC858229FC7DD38854AE2D88D81803C0EBFCD88"
+
+[bootstrap.apt.sources.rex]
+uris = "https://pkgs.superlogical.com/rex/apt"
+suites = "stable"
+key = "https://pkgs.superlogical.com/rex/keys/rex.asc"
+fingerprint = "E28636AC71905C6DDE40C1EDFAA6B80F641307A7"
+
+[bootstrap.apt.sources.tailscale]
+uris = "https://pkgs.tailscale.com/stable/debian"
+key = "https://pkgs.tailscale.com/stable/debian/trixie.noarmor.gpg"
+fingerprint = "2596A99EAAB33821893C0A79458CA832957F5868"
+
+[bootstrap.packages]
+"apt:build-essential" = "latest"
+"apt:containerd.io" = "latest"
+"apt:docker-buildx-plugin" = "latest"
+"apt:docker-ce" = "latest"
+"apt:docker-ce-cli" = "latest"
+"apt:docker-compose-plugin" = "latest"
+"apt:fish" = "latest"
+"apt:git" = "latest"
+"apt:rex" = "latest"
+"apt:rsync" = "latest"
+"apt:tailscale" = "latest"
+"apt:tmux" = "latest"
+"apt:unzip" = "latest"
+
+[bootstrap.groups.docker]
+system = true
+
+[bootstrap.users.adam]
+group = "adam"
+groups = ["docker"]
+shell = "/usr/bin/fish"
+
+# Debian has an unrelated package named rex.
+[bootstrap.files."/etc/apt/preferences.d/rex"]
+phase = "pre-packages"
+content = """
+Package: rex
+Pin: origin pkgs.superlogical.com
+Pin-Priority: 1001
+
+Package: rex
+Pin: release *
+Pin-Priority: -1
+"""
+
+# Keep adam's user manager and runtime directory without a login.
+[bootstrap.files."/var/lib/systemd/linger/adam"]
+content = ""
+
+[bootstrap.files."/etc/systemd/system/rex-adam.service"]
+source = "profiles/dev-vm/rex-adam.service"
+notify = ["rex-adam"]
+
+[bootstrap.files."/etc/systemd/system/dev-config-update.service"]
+source = "profiles/dev-vm/dev-config-update.service"
+
+[bootstrap.files."/etc/systemd/system/dev-config-update.timer"]
+source = "profiles/dev-vm/dev-config-update.timer"
+notify = ["dev-config-update.timer"]
+
+[bootstrap.services]
+docker = {}
+tailscaled = {}
+"dev-config-update.timer" = {}
+
+# A restart ends all programs in Rex sessions. Restart it manually.
+[bootstrap.services.rex-adam]
+on_change = "none"
+
+[dotfiles]
+"~/AGENTS.md" = "home/AGENTS.md"
+"~/.agents" = { source = "home/.agents", mode = "symlink-each" }
+"~/.claude/CLAUDE.md" = "home/.claude/CLAUDE.md"
+"~/.claude/skills" = { source = "home/.claude/skills", mode = "symlink-each" }
+"~/.config/atuin/config.toml" = "home/.config/atuin/config.toml"
+"~/.config/fish" = { source = "home/.config/fish", mode = "symlink-each", exclude = [
+  "fish_plugins",
+  "functions/omp.fish",
+  "functions/pi.fish",
+  "user_conf.d/environment.fish",
+  "user_functions/op_cache_clear.fish",
+  "user_functions/op_cached.fish",
+  "user_functions/pi-personal.fish",
+] }
+"~/.config/fish/conf.d/00-dev-vm.fish" = "profiles/dev-vm/dev-vm.fish"
+"~/.config/fish/fish_plugins" = { source = "home/.config/fish/fish_plugins", mode = "copy" }
+"~/.config/git/config" = "profiles/dev-vm/gitconfig"
+"~/.config/git/ignore" = "home/.config/git/ignore"
+"~/.config/mise/config.toml" = "profiles/dev-vm/tools.toml"
+"~/.config/nvim" = { source = "home/.config/nvim", mode = "symlink-each" }
+"~/.config/rex/init.lua" = "home/.config/rex/init.lua"
+"~/.config/starship-simple.toml" = "home/.config/starship-simple.toml"
+"~/.config/starship.toml" = "home/.config/starship.toml"
+"~/.config/tmux/tmux.conf" = "home/.config/tmux/tmux.conf"
+"~/.local/bin/update-dev-config" = "profiles/dev-vm/update-dev-config.sh"

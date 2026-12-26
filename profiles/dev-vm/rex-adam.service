@@ -1,0 +1,27 @@
+[Unit]
+Description=Rex server for adam
+Wants=network-online.target
+Requires=user@1000.service
+After=network-online.target tailscaled.service user@1000.service
+# Rex exits until Tailscale has an address, such as before the first login.
+StartLimitIntervalSec=0
+
+[Service]
+# Do not wait for readiness, or a missing address fails the whole bootstrap.
+Type=exec
+User=adam
+WorkingDirectory=/home/adam
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=GODEBUG=
+Environment=REX_CGROUP_DELEGATED=1
+ExecStart=/usr/bin/rex server run --extra-listen tailnet://:7297
+Restart=on-failure
+RestartSec=5s
+KillMode=mixed
+OOMPolicy=continue
+Delegate=yes
+DelegateSubgroup=server
+UMask=0022
+
+[Install]
+WantedBy=multi-user.target

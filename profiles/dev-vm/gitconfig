@@ -1,0 +1,7 @@
+[user]
+	name = Adam Inglehart
+	email = adam.inglehart@gmail.com
+[init]
+	defaultBranch = main
+[credential "https://github.com"]
+	helper = !gh auth git-credential
