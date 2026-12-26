@@ -24,10 +24,14 @@ state_dir="$HOME/.local/state/pi-config"
 if [ ! -d "$repo/.git" ]; then
     git clone --branch main https://github.com/adaminglehart/pi-config.git "$repo"
 fi
-git -C "$repo" fetch origin main
-git -C "$repo" reset --hard origin/main
-
 cd "$repo"
+if [ "$(git branch --show-current)" != main ] || [ -n "$(git status --porcelain)" ]; then
+    echo "Pi update stopped: expected a clean main branch in $repo" >&2
+    exit 1
+fi
+git fetch origin main
+git merge-base --is-ancestor HEAD origin/main
+git merge --ff-only origin/main
 revision=$(git rev-parse HEAD)
 if [ -s "$HOME/.pi/agent/settings.json" ] &&
     [ "$(cat "$state_dir/revision" 2>/dev/null)" = "$revision" ]; then
