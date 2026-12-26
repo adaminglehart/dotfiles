@@ -22,7 +22,10 @@ key = "https://pkgs.tailscale.com/stable/debian/trixie.noarmor.gpg"
 fingerprint = "2596A99EAAB33821893C0A79458CA832957F5868"
 
 [bootstrap.packages]
+"apt:bind9-dnsutils" = "latest"
+"apt:btop" = "latest"
 "apt:build-essential" = "latest"
+"apt:chromium" = "latest"
 "apt:containerd.io" = "latest"
 "apt:docker-buildx-plugin" = "latest"
 "apt:docker-ce" = "latest"
@@ -30,8 +33,14 @@ fingerprint = "2596A99EAAB33821893C0A79458CA832957F5868"
 "apt:docker-compose-plugin" = "latest"
 "apt:fish" = "latest"
 "apt:git" = "latest"
+"apt:git-lfs" = "latest"
+"apt:lsof" = "latest"
+"apt:pkgconf" = "latest"
+"apt:postgresql-client" = "latest"
+"apt:redis-tools" = "latest"
 "apt:rex" = "latest"
 "apt:rsync" = "latest"
+"apt:sqlite3" = "latest"
 "apt:tailscale" = "latest"
 "apt:tmux" = "latest"
 "apt:unzip" = "latest"
@@ -83,6 +92,7 @@ on_change = "none"
 
 [dotfiles]
 "~/AGENTS.md" = "home/AGENTS.md"
+"~/.agent-browser/config.json" = "home/.agent-browser/config.json"
 "~/.agents" = { source = "home/.agents", mode = "symlink-each" }
 "~/.claude/CLAUDE.md" = "home/.claude/CLAUDE.md"
 "~/.claude/skills" = { source = "home/.claude/skills", mode = "symlink-each" }
